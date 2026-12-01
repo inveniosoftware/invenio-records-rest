@@ -119,9 +119,6 @@ def app_config(app_config, request, search_class):
 
     Each distinct parameter gets its own (module-scoped) application.
     """
-    # pytest-invenio's app_config is shared by all parameter variants within
-    # a module, so work on a copy to keep the variants from leaking.
-    app_config = dict(app_config)
     app_config.update(
         ACCOUNTS_JWT_ENABLE=False,
         INDEXER_DEFAULT_DOC_TYPE="testrecord",
