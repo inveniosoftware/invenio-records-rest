@@ -7,6 +7,13 @@
 Changes
 =======
 
+Version v5.1.3 (released 2026-12-08)
+
+- fix(review): removed app_config copy
+- chore: use app fixture (and invenio-app) in the tests
+- chore: required version of pytest-invenio
+- fix: using `search_index_names` fixture
+
 Version v5.1.2 (released 2026-11-12)
 
 - chore: remove six
