@@ -8,6 +8,17 @@
 Changes
 =======
 
+Version v6.0.3 (released 2026-12-08)
+
+- fix(i18n): clear fuzzy catalog headers
+- fix(i18n): disable fuzzy compilation
+- build: bump min required Python to 3.11
+- fix(review): removed app_config copy
+- chore: use app fixture (and invenio-app) in the tests
+- chore: required version of pytest-invenio
+- fix: using `search_index_names` fixture
+- chore: remove six
+
 Version v6.0.2 (released 2026-08-04)
 
 - fix(build): include mo files
