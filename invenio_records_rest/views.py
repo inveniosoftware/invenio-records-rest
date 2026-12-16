@@ -37,6 +37,7 @@ from sqlalchemy.orm.exc import StaleDataError
 from webargs import ValidationError as WebargsValidationError
 from webargs import fields, validate
 from webargs.flaskparser import parser
+from werkzeug.datastructures import MultiDict
 from werkzeug.exceptions import BadRequest
 
 from ._compat import wrap_links_factory
@@ -679,7 +680,8 @@ class RecordsListResource(ContentNegotiatedMethodView):
         search = search.extra(track_total_hits=True)
 
         search, qs_kwargs = self.search_factory(search, self.search_query_parser)
-        urlkwargs.update(qs_kwargs)
+        # keep all the values of repeated arguments
+        urlkwargs.update(MultiDict(qs_kwargs).to_dict(flat=False))
 
         # Execute search
         search_result = search.execute()
