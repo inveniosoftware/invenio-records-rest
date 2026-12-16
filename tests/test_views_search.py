@@ -212,6 +212,16 @@ def test_filters(app, indexed_records, search_url):
         assert_hits_len(res, 2)
 
 
+def test_links_keep_repeated_filters(app, indexed_records, search_url):
+    """Test that pagination links keep all values of a repeated filter."""
+    with app.test_client() as client:
+        res = client.get(search_url, query_string=dict(stars=["4", "5"], size=1))
+        assert_hits_len(res, 1)
+        links = get_json(res)["links"]
+        for name in ["self", "next"]:
+            assert parse_url(links[name])["qs"]["stars"] == ["4", "5"]
+
+
 def test_query_wrong(app, indexed_records, search_url):
     """Test invalid accept header."""
     with app.test_client() as client:
